@@ -1,618 +1,16 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" data-theme="indigo">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0b0f17" />
+  <meta name="theme-color" content="#0b0f17" id="metaThemeColor" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>PulseFlow — Odak & Alışkanlık</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%230b0f17'/><circle cx='50' cy='50' r='30' fill='none' stroke='%236366f1' stroke-width='10'/><circle cx='50' cy='50' r='10' fill='%2322d3ee'/></svg>" />
-  <style>
-    :root {
-      --bg: #0b0f17;
-      --surface: #121824;
-      --surface-2: #192233;
-      --border: rgba(255, 255, 255, 0.08);
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #6366f1;
-      --accent-2: #22d3ee;
-      --success: #10b981;
-      --warn: #f59e0b;
-      --danger: #ef4444;
-      --radius: 18px;
-      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: radial-gradient(circle at top right, rgba(99, 102, 241, 0.12), transparent 45%),
-                  radial-gradient(circle at bottom left, rgba(34, 211, 238, 0.08), transparent 40%),
-                  var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      line-height: 1.5;
-      padding: 16px 16px 48px;
-    }
-
-    .container {
-      max-width: 980px;
-      margin: 0 auto;
-    }
-
-    /* Header */
-    header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 18px;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand-logo {
-      width: 36px;
-      height: 36px;
-      border-radius: 11px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 16px;
-      color: #fff;
-      box-shadow: 0 4px 16px rgba(99, 102, 241, 0.35);
-    }
-
-    .brand h1 {
-      font-size: 1.15rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    .brand small {
-      display: block;
-      font-size: 0.72rem;
-      color: var(--muted);
-      margin-top: -2px;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .pill {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .xp-pill {
-      position: relative;
-      overflow: hidden;
-    }
-
-    .xp-bar {
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      height: 2px;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      transition: width 0.4s ease;
-    }
-
-    .icon-btn, .lang-btn {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 12px;
-      height: 36px;
-      padding: 0 12px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.2s;
-    }
-
-    .icon-btn:hover, .lang-btn:hover { border-color: rgba(255,255,255,0.22); background: var(--surface-2); }
-
-    /* Summary Banner */
-    .summary-card {
-      background: linear-gradient(135deg, rgba(18, 24, 36, 0.95), rgba(25, 34, 51, 0.9));
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      margin-bottom: 16px;
-      box-shadow: var(--shadow);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
-
-    .ring-wrap {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .ring-svg { width: 72px; height: 72px; transform: rotate(-90deg); }
-    .ring-bg { fill: none; stroke: rgba(255,255,255,0.08); stroke-width: 7; }
-    .ring-fg {
-      fill: none;
-      stroke: url(#ringGrad);
-      stroke-width: 7;
-      stroke-linecap: round;
-      transition: stroke-dashoffset 0.5s ease;
-    }
-
-    .ring-container { position: relative; width: 72px; height: 72px; }
-    .ring-label {
-      position: absolute;
-      inset: 0;
-      display: grid;
-      place-items: center;
-      font-size: 0.95rem;
-      font-weight: 700;
-    }
-
-    .summary-stats {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(75px, 1fr));
-      gap: 12px;
-      flex: 1;
-      min-width: 240px;
-    }
-
-    .stat-box {
-      background: rgba(255,255,255,0.03);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-    }
-
-    .stat-box span {
-      display: block;
-      font-size: 0.72rem;
-      color: var(--muted);
-    }
-
-    .stat-box strong {
-      font-size: 1rem;
-      font-weight: 700;
-    }
-
-    /* Main Grid */
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-    }
-
-    @media (min-width: 768px) {
-      .grid { grid-template-columns: 1fr 1fr; }
-      .span-2 { grid-column: span 2; }
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .card-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .card-title {
-      font-size: 1rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .sub-pill {
-      font-size: 0.75rem;
-      color: var(--muted);
-      background: rgba(255,255,255,0.04);
-      padding: 4px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-    }
-
-    /* Pomodoro */
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      background: var(--bg);
-      padding: 4px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-    }
-
-    .tab-btn {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      padding: 8px 6px;
-      border-radius: 9px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .tab-btn.active {
-      background: var(--surface-2);
-      color: var(--text);
-      box-shadow: 0 2px 8px rgba(0,0,0,0.25);
-    }
-
-    .timer-display {
-      position: relative;
-      width: 190px;
-      height: 190px;
-      margin: 4px auto;
-      display: grid;
-      place-items: center;
-    }
-
-    .timer-svg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      transform: rotate(-90deg);
-    }
-
-    .timer-time {
-      font-size: 2.55rem;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: -0.03em;
-    }
-
-    .timer-controls {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-    }
-
-    .btn {
-      border: none;
-      border-radius: 12px;
-      padding: 11px 18px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      min-height: 44px;
-      transition: transform 0.1s, opacity 0.2s, background 0.2s;
-    }
-
-    .btn:active { transform: scale(0.97); }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent), #4f46e5);
-      color: #fff;
-      min-width: 120px;
-      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.35);
-    }
-    .btn-secondary {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .pomo-dots {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      align-items: center;
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    .dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.1);
-      transition: all 0.3s;
-    }
-    .dot.filled {
-      background: var(--accent-2);
-      box-shadow: 0 0 10px rgba(34, 211, 238, 0.6);
-    }
-
-    /* Water */
-    .water-visual {
-      position: relative;
-      height: 150px;
-      border-radius: 16px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .water-fill {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: linear-gradient(180deg, rgba(34, 211, 238, 0.55), rgba(14, 165, 233, 0.75));
-      transition: height 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .water-fill::before {
-      content: "";
-      position: absolute;
-      top: -6px;
-      left: 0;
-      right: 0;
-      height: 12px;
-      background: rgba(165, 243, 252, 0.45);
-      border-radius: 50%;
-      filter: blur(2px);
-    }
-
-    .water-overlay {
-      position: relative;
-      z-index: 2;
-      text-align: center;
-      text-shadow: 0 2px 10px rgba(0,0,0,0.6);
-    }
-
-    .water-overlay strong { font-size: 1.75rem; display: block; }
-    .water-overlay span { font-size: 0.85rem; color: #e2e8f0; }
-
-    .water-actions {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-    }
-
-    .water-btn {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 12px;
-      padding: 10px 4px;
-      min-height: 44px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .water-btn:hover { border-color: var(--accent-2); }
-
-    /* Lists (Tasks & Habits) */
-    .add-row {
-      display: flex;
-      gap: 8px;
-    }
-
-    input[type="text"], input[type="number"] {
-      flex: 1;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 12px;
-      padding: 10px 12px;
-      min-height: 44px;
-      font-size: 0.9rem;
-      outline: none;
-    }
-    input:focus { border-color: var(--accent); }
-
-    .list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      max-height: 280px;
-      overflow-y: auto;
-    }
-
-    .item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: rgba(255,255,255,0.025);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      transition: background 0.2s;
-    }
-
-    .item-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex: 1;
-      min-width: 0;
-      cursor: pointer;
-    }
-
-    .check {
-      width: 22px;
-      height: 22px;
-      border-radius: 7px;
-      border: 2px solid var(--muted);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      font-size: 13px;
-      transition: all 0.2s;
-    }
-
-    .item.done .check {
-      background: var(--success);
-      border-color: var(--success);
-      color: #052e16;
-      font-weight: 800;
-    }
-
-    .item-text {
-      font-size: 0.9rem;
-      word-break: break-word;
-    }
-
-    .item.done .item-text {
-      text-decoration: line-through;
-      color: var(--muted);
-    }
-
-    .item-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .streak-tag {
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: #fbbf24;
-      background: rgba(245, 158, 11, 0.12);
-      padding: 3px 8px;
-      border-radius: 999px;
-    }
-
-    .del-btn {
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      font-size: 1.1rem;
-      cursor: pointer;
-      padding: 4px 6px;
-      border-radius: 8px;
-    }
-    .del-btn:hover { color: var(--danger); background: rgba(239, 68, 68, 0.1); }
-
-    .empty-msg {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.85rem;
-      padding: 18px 8px;
-    }
-
-    /* Heatmap */
-    .heatmap-grid {
-      display: grid;
-      grid-template-columns: repeat(15, 1fr);
-      gap: 6px;
-    }
-    @media (min-width: 768px) {
-      .heatmap-grid { grid-template-columns: repeat(30, 1fr); }
-    }
-
-    .heat-cell {
-      aspect-ratio: 1;
-      border-radius: 5px;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.04);
-      cursor: pointer;
-      transition: transform 0.15s;
-    }
-    .heat-cell:hover { transform: scale(1.18); }
-    .heat-1 { background: rgba(16, 185, 129, 0.25); }
-    .heat-2 { background: rgba(16, 185, 129, 0.48); }
-    .heat-3 { background: rgba(16, 185, 129, 0.72); }
-    .heat-4 { background: rgba(16, 185, 129, 0.98); box-shadow: 0 0 8px rgba(16,185,129,0.4); }
-
-    .heat-info {
-      font-size: 0.78rem;
-      color: var(--muted);
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.7);
-      backdrop-filter: blur(4px);
-      display: none;
-      place-items: center;
-      padding: 16px;
-      z-index: 50;
-    }
-    .modal-backdrop.open { display: grid; }
-    .modal {
-      width: 100%;
-      max-width: 440px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .field {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      font-size: 0.88rem;
-    }
-    .field input { max-width: 100px; text-align: center; }
-
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%) translateY(80px);
-      background: var(--surface-2);
-      border: 1px solid var(--accent);
-      color: var(--text);
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      box-shadow: var(--shadow);
-      transition: transform 0.3s ease;
-      z-index: 60;
-      pointer-events: none;
-    }
-    .toast.show { transform: translateX(-50%) translateY(0); }
-  </style>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
   <div class="container">
@@ -626,36 +24,47 @@
       </div>
 
       <div class="header-actions">
-        <div class="pill xp-pill" id="xpPill">
+        <div class="pill xp-pill">
           <span id="xpText">Lv.1 • 0 XP</span>
           <div class="xp-bar" id="xpBar" style="width: 0%"></div>
         </div>
-        <div class="pill" title="Streak">🔥 <span id="globalStreak">0</span></div>
-        <button class="lang-btn" id="langBtn">TR / EN</button>
+        <div class="pill">🔥 <span id="globalStreak">0</span></div>
+        <button class="lang-btn" id="langBtn">TR ⇄ EN</button>
         <button class="icon-btn" id="settingsBtn" aria-label="Settings">⚙️</button>
       </div>
     </header>
 
-    <!-- Summary -->
+    <!-- Summary + Mood + Share -->
     <section class="summary-card">
-      <div class="ring-wrap">
-        <div class="ring-container">
-          <svg class="ring-svg" viewBox="0 0 80 80">
-            <defs>
-              <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#6366f1" />
-                <stop offset="100%" stop-color="#22d3ee" />
-              </linearGradient>
-            </defs>
-            <circle class="ring-bg" cx="40" cy="40" r="33"></circle>
-            <circle class="ring-fg" id="dailyRing" cx="40" cy="40" r="33" stroke-dasharray="207.35" stroke-dashoffset="207.35"></circle>
-          </svg>
-          <div class="ring-label" id="dailyPercent">0%</div>
+      <div class="summary-top">
+        <div class="ring-wrap">
+          <div class="ring-container">
+            <svg class="ring-svg" viewBox="0 0 80 80">
+              <defs>
+                <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="var(--accent)" />
+                  <stop offset="100%" stop-color="var(--accent-2)" />
+                </linearGradient>
+              </defs>
+              <circle class="ring-bg" cx="40" cy="40" r="33"></circle>
+              <circle class="ring-fg" id="dailyRing" cx="40" cy="40" r="33" stroke-dasharray="207.35" stroke-dashoffset="207.35"></circle>
+            </svg>
+            <div class="ring-label" id="dailyPercent">0%</div>
+          </div>
+          <div>
+            <strong id="lblDailyTitle" style="font-size:1.02rem;">Günlük Skor</strong>
+            <div id="lblDailySub" class="muted-small">Odak, su ve hedefler</div>
+            <div class="mood-row" style="margin-top:8px;">
+              <span id="lblMood" class="muted-small">Mod:</span>
+              <button class="mood-btn" data-mood="1" title="Low">😫</button>
+              <button class="mood-btn" data-mood="2" title="Okay">😐</button>
+              <button class="mood-btn" data-mood="3" title="Good">🙂</button>
+              <button class="mood-btn" data-mood="4" title="Fire">🔥</button>
+            </div>
+          </div>
         </div>
-        <div>
-          <strong id="lblDailyTitle" style="font-size:1rem;">Günlük Skor</strong>
-          <div id="lblDailySub" style="font-size:0.78rem; color:var(--muted);">Odak, su ve hedefler</div>
-        </div>
+
+        <button class="btn btn-secondary share-btn" id="shareCardBtn">📸 <span id="lblShareBtn">Rapor Kartı</span></button>
       </div>
 
       <div class="summary-stats">
@@ -664,15 +73,24 @@
         <div class="stat-box"><span id="lblStatHabits">Alışkanlık</span><strong id="statHabits">0/0</strong></div>
         <div class="stat-box"><span id="lblStatTasks">Görev</span><strong id="statTasks">0/0</strong></div>
       </div>
+
+      <div class="insight-bar" id="insightBar">💡 ...</div>
     </section>
 
-    <!-- Main Grid -->
     <main class="grid">
-      <!-- Pomodoro -->
+      <!-- Pomodoro + Ambient Mixer -->
       <section class="card">
         <div class="card-head">
           <div class="card-title">⏱️ <span id="lblPomoTitle">Pomodoro Odağı</span></div>
-          <span class="sub-pill" id="pomoSessionBadge">0 / 4</span>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <span class="sub-pill" id="pomoSessionBadge">0 / 4</span>
+            <button class="icon-btn" id="openZenBtn" title="Zen Mode" style="height:28px; padding:0 9px; font-size:0.76rem;">🧘 Zen</button>
+          </div>
+        </div>
+
+        <div class="active-task-banner" id="activeTaskBanner" style="display:none;">
+          <span id="activeTaskText"></span>
+          <button class="del-btn" id="clearActiveTaskBtn" style="font-size:0.9rem;">×</button>
         </div>
 
         <div class="tabs">
@@ -695,6 +113,19 @@
         </div>
 
         <div class="pomo-dots" id="pomoDots"></div>
+
+        <!-- Ambient Mixer -->
+        <div class="sound-mixer">
+          <div class="sound-head">
+            <span class="muted-small">🎧 <strong id="lblSoundTitle">Odak Sesleri</strong></span>
+            <input type="range" id="soundVolume" min="0" max="100" value="45" aria-label="Volume" />
+          </div>
+          <div class="sound-pills">
+            <button class="sound-pill" data-sound="rain" id="sndRain">🌧️ Yağmur</button>
+            <button class="sound-pill" data-sound="brown" id="sndBrown">🌊 Brown Noise</button>
+            <button class="sound-pill" data-sound="air" id="sndAir">🍃 Rüzgar</button>
+          </div>
+        </div>
       </section>
 
       <!-- Water -->
@@ -718,24 +149,41 @@
           <button class="water-btn" data-water="500">+500 ml</button>
           <button class="water-btn" data-water="-200">-200 ml</button>
         </div>
+
+        <!-- Weekly Mini Chart -->
+        <div class="chart-box">
+          <div class="card-head" style="margin-bottom:8px;">
+            <span class="muted-small" style="font-weight:600;" id="lblChartTitle">Son 7 Gün</span>
+            <div class="mini-tabs">
+              <button class="mini-tab active" data-chart="focus" id="chartTabFocus">Odak</button>
+              <button class="mini-tab" data-chart="water" id="chartTabWater">Su</button>
+            </div>
+          </div>
+          <div class="bar-chart" id="weeklyChart"></div>
+        </div>
       </section>
 
-      <!-- Daily Habits -->
+      <!-- Smart Habits -->
       <section class="card">
         <div class="card-head">
-          <div class="card-title">🔥 <span id="lblHabitsTitle">Günlük Alışkanlıklar</span></div>
+          <div class="card-title">🔥 <span id="lblHabitsTitle">Akıllı Alışkanlıklar</span></div>
           <span class="sub-pill" id="habitsBadge">0/0</span>
         </div>
 
         <form class="add-row" id="habitForm">
-          <input type="text" id="habitInput" maxlength="60" placeholder="Yeni alışkanlık ekle..." />
-          <button class="btn btn-primary" type="submit" id="btnAddHabit" style="min-width:auto; padding:0 16px;">+</button>
+          <input type="text" id="habitInput" maxlength="55" placeholder="Yeni alışkanlık ekle..." />
+          <select id="habitFreq" class="freq-select" aria-label="Frequency">
+            <option value="daily" id="optDaily">Her Gün</option>
+            <option value="weekdays" id="optWeekdays">Hafta İçi</option>
+            <option value="weekly3" id="optWeekly3">Haftada 3</option>
+          </select>
+          <button class="btn btn-primary" type="submit" style="min-width:auto; padding:0 15px;">+</button>
         </form>
 
         <div class="list" id="habitsList"></div>
       </section>
 
-      <!-- Daily Tasks -->
+      <!-- Tasks (with Pomodoro Linking) -->
       <section class="card">
         <div class="card-head">
           <div class="card-title">🎯 <span id="lblTasksTitle">Bugünün Hedefleri</span></div>
@@ -744,13 +192,13 @@
 
         <form class="add-row" id="taskForm">
           <input type="text" id="taskInput" maxlength="80" placeholder="Bugün neyi bitireceksin?" />
-          <button class="btn btn-primary" type="submit" id="btnAddTask" style="min-width:auto; padding:0 16px;">+</button>
+          <button class="btn btn-primary" type="submit" style="min-width:auto; padding:0 16px;">+</button>
         </form>
 
         <div class="list" id="tasksList"></div>
       </section>
 
-      <!-- 30 Day Heatmap -->
+      <!-- 30-Day Heatmap -->
       <section class="card span-2">
         <div class="card-head">
           <div class="card-title">📊 <span id="lblHeatTitle">Son 30 Gün Aktivite Haritası</span></div>
@@ -759,18 +207,51 @@
         <div class="heatmap-grid" id="heatmapGrid"></div>
         <div class="heat-info">
           <span id="lblHeatHint">Bir güne dokunarak detayını gör.</span>
-          <span id="lblHeatLegend">Az ▫️ 🟩 🟩 🟩 Çok</span>
+          <span id="lblHeatLegend">Az — Çok</span>
         </div>
       </section>
     </main>
   </div>
 
-  <!-- Settings Modal -->
+  <!-- Fullscreen Zen Mode Overlay -->
+  <div class="zen-overlay" id="zenOverlay">
+    <div class="zen-top">
+      <span class="sub-pill" id="zenModeBadge">ODAK</span>
+      <button class="icon-btn" id="closeZenBtn">✕ <span id="lblExitZen">Çıkış</span></button>
+    </div>
+
+    <div class="zen-center">
+      <div class="zen-task" id="zenTaskLabel"></div>
+      <div class="zen-clock" id="zenClock">25:00</div>
+      <div class="zen-controls">
+        <button class="btn btn-primary" id="zenStartPauseBtn">Başlat</button>
+        <button class="btn btn-secondary" id="zenResetBtn">Sıfırla</button>
+      </div>
+    </div>
+
+    <div class="zen-bottom">
+      <button class="sound-pill" data-sound="rain" id="zenSndRain">🌧️</button>
+      <button class="sound-pill" data-sound="brown" id="zenSndBrown">🌊</button>
+      <button class="sound-pill" data-sound="air" id="zenSndAir">🍃</button>
+    </div>
+  </div>
+
+  <!-- Settings & Theme Modal -->
   <div class="modal-backdrop" id="settingsModal">
     <div class="modal">
       <div class="card-head">
-        <div class="card-title">⚙️ <span id="lblSettingsTitle">Ayarlar & Yedekleme</span></div>
+        <div class="card-title">⚙️ <span id="lblSettingsTitle">Ayarlar, Tema & Yedek</span></div>
         <button class="icon-btn" id="closeSettingsBtn">✕</button>
+      </div>
+
+      <div>
+        <div class="muted-small" style="margin-bottom:8px;" id="lblThemeTitle">Tema Paleti</div>
+        <div class="theme-grid">
+          <button class="theme-chip" data-theme="indigo">Indigo</button>
+          <button class="theme-chip" data-theme="emerald">Emerald</button>
+          <button class="theme-chip" data-theme="sunset">Sunset</button>
+          <button class="theme-chip" data-theme="oled">OLED Black</button>
+        </div>
       </div>
 
       <div class="field"><span id="lblSetFocus">Odak Süresi (dk)</span><input type="number" id="setFocus" min="5" max="120" /></div>
@@ -781,8 +262,8 @@
 
       <button class="btn btn-primary" id="saveSettingsBtn">Kaydet</button>
 
-      <div style="display:flex; gap:8px; margin-top:4px;">
-        <button class="btn btn-secondary" style="flex:1" id="exportBtn">Dışa Aktar (JSON)</button>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-secondary" style="flex:1" id="exportBtn">Dışa Aktar</button>
         <button class="btn btn-secondary" style="flex:1" id="importBtn">İçe Aktar</button>
         <input type="file" id="importFile" accept=".json" style="display:none" />
       </div>
@@ -790,752 +271,6 @@
   </div>
 
   <div class="toast" id="toast"></div>
-
-  <script>
-    const I18N = {
-      tr: {
-        dailyTitle: "Günlük Skor",
-        dailySub: "Odak, su ve hedefler",
-        statFocus: "Odak",
-        statWater: "Su",
-        statHabits: "Alışkanlık",
-        statTasks: "Görev",
-        minUnit: "dk",
-        pomoTitle: "Pomodoro Odağı",
-        tabFocus: "Odak",
-        tabShort: "Kısa Mola",
-        tabLong: "Uzun Mola",
-        start: "Başlat",
-        pause: "Duraklat",
-        reset: "Sıfırla",
-        waterTitle: "Su Takibi",
-        goalPrefix: "Hedef",
-        habitsTitle: "Günlük Alışkanlıklar",
-        habitPlaceholder: "Yeni alışkanlık ekle...",
-        tasksTitle: "Bugünün Hedefleri",
-        taskPlaceholder: "Bugün neyi bitireceksin?",
-        clearDone: "Biteni Temizle",
-        emptyHabits: "Henüz alışkanlık yok. İlk adımını ekle!",
-        emptyTasks: "Bugün için görev eklenmedi.",
-        heatTitle: "Son 30 Gün Aktivite Haritası",
-        heatHint: "Bir güne dokunarak detayını gör.",
-        heatLegend: "Az — Çok",
-        settingsTitle: "Ayarlar & Yedekleme",
-        setFocus: "Odak Süresi (dk)",
-        setShort: "Kısa Mola (dk)",
-        setLong: "Uzun Mola (dk)",
-        setPomoGoal: "Günlük Pomodoro Hedefi",
-        setWaterGoal: "Günlük Su Hedefi (ml)",
-        save: "Kaydet",
-        export: "Dışa Aktar (JSON)",
-        import: "İçe Aktar",
-        pomoDoneMsg: "Odak tamamlandı! +25 XP",
-        breakDoneMsg: "Mola bitti, odak zamanı!",
-        savedMsg: "Ayarlar kaydedildi",
-        importedMsg: "Yedek başarıyla yüklendi",
-        importErrMsg: "Geçersiz yedek dosyası",
-        scoreLabel: "Skor",
-        defaultHabits: ["20 dk kitap oku", "Hareket / Egzersiz", "Şekersiz gün"]
-      },
-      en: {
-        dailyTitle: "Daily Score",
-        dailySub: "Focus, water & goals",
-        statFocus: "Focus",
-        statWater: "Water",
-        statHabits: "Habits",
-        statTasks: "Tasks",
-        minUnit: "m",
-        pomoTitle: "Pomodoro Focus",
-        tabFocus: "Focus",
-        tabShort: "Short Break",
-        tabLong: "Long Break",
-        start: "Start",
-        pause: "Pause",
-        reset: "Reset",
-        waterTitle: "Water Intake",
-        goalPrefix: "Goal",
-        habitsTitle: "Daily Habits",
-        habitPlaceholder: "Add a daily habit...",
-        tasksTitle: "Today's Goals",
-        taskPlaceholder: "What will you finish today?",
-        clearDone: "Clear Done",
-        emptyHabits: "No habits yet. Add your first one!",
-        emptyTasks: "No tasks added for today.",
-        heatTitle: "30-Day Activity Heatmap",
-        heatHint: "Tap a square to inspect that day.",
-        heatLegend: "Less — More",
-        settingsTitle: "Settings & Backup",
-        setFocus: "Focus Duration (min)",
-        setShort: "Short Break (min)",
-        setLong: "Long Break (min)",
-        setPomoGoal: "Daily Pomodoro Goal",
-        setWaterGoal: "Daily Water Goal (ml)",
-        save: "Save",
-        export: "Export JSON",
-        import: "Import",
-        pomoDoneMsg: "Focus session complete! +25 XP",
-        breakDoneMsg: "Break over, back to focus!",
-        savedMsg: "Settings saved",
-        importedMsg: "Backup restored!",
-        importErrMsg: "Invalid backup file",
-        scoreLabel: "Score",
-        defaultHabits: ["Read 20 mins", "Move / Workout", "No added sugar"]
-      }
-    };
-
-    const STORAGE_KEY = "pulseflow_v1";
-
-    function getLocalDateKey(d = new Date()) {
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, "0");
-      const day = String(d.getDate()).padStart(2, "0");
-      return `${y}-${m}-${day}`;
-    }
-
-    function getOffsetDateKey(offsetDays) {
-      const d = new Date();
-      d.setDate(d.getDate() + offsetDays);
-      return getLocalDateKey(d);
-    }
-
-    function defaultState() {
-      const lang = (navigator.language || "tr").startsWith("tr") ? "tr" : "en";
-      const today = getLocalDateKey();
-      return {
-        lang,
-        xp: 0,
-        lastActiveDate: today,
-        settings: {
-          focusMin: 25,
-          shortMin: 5,
-          longMin: 15,
-          pomoGoal: 4,
-          waterGoal: 2500
-        },
-        today: {
-          date: today,
-          waterMl: 0,
-          focusSessions: 0,
-          focusMinutes: 0
-        },
-        tasks: [],
-        habits: I18N[lang].defaultHabits.map((name, i) => ({
-          id: "h_" + Date.now() + "_" + i,
-          name,
-          completedDates: []
-        })),
-        history: {}
-      };
-    }
-
-    let state = loadState();
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return defaultState();
-        const parsed = JSON.parse(raw);
-        return { ...defaultState(), ...parsed };
-      } catch {
-        return defaultState();
-      }
-    }
-
-    function saveState() {
-      syncTodayToHistory();
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    }
-
-    // Handle day rollover cleanly
-    function checkDayRollover() {
-      const todayKey = getLocalDateKey();
-      if (state.today.date !== todayKey) {
-        syncTodayToHistory();
-        state.today = {
-          date: todayKey,
-          waterMl: 0,
-          focusSessions: 0,
-          focusMinutes: 0
-        };
-        state.lastActiveDate = todayKey;
-        saveState();
-      }
-    }
-
-    function calcDailyScore() {
-      const waterRatio = Math.min(1, state.today.waterMl / Math.max(1, state.settings.waterGoal));
-      const pomoRatio = Math.min(1, state.today.focusSessions / Math.max(1, state.settings.pomoGoal));
-
-      const todayKey = getLocalDateKey();
-      const habitsTotal = state.habits.length;
-      const habitsDone = state.habits.filter(h => h.completedDates.includes(todayKey)).length;
-      const habitRatio = habitsTotal > 0 ? habitsDone / habitsTotal : 1;
-
-      const tasksTotal = state.tasks.length;
-      const tasksDone = state.tasks.filter(t => t.done).length;
-      const taskRatio = tasksTotal > 0 ? tasksDone / tasksTotal : 1;
-
-      return Math.round(((waterRatio + pomoRatio + habitRatio + taskRatio) / 4) * 100);
-    }
-
-    function syncTodayToHistory() {
-      const key = state.today.date;
-      state.history[key] = {
-        score: calcDailyScore(),
-        waterMl: state.today.waterMl,
-        focusMinutes: state.today.focusMinutes
-      };
-    }
-
-    function getGlobalStreak() {
-      let streak = 0;
-      const todayKey = getLocalDateKey();
-      const todayScore = state.history[todayKey]?.score || 0;
-      let offset = todayScore >= 25 ? 0 : -1;
-      while (true) {
-        const key = getOffsetDateKey(offset);
-        if ((state.history[key]?.score || 0) >= 25) {
-          streak++;
-          offset--;
-        } else {
-          break;
-        }
-      }
-      return streak;
-    }
-
-    function getHabitStreak(habit) {
-      let streak = 0;
-      const todayKey = getLocalDateKey();
-      let offset = habit.completedDates.includes(todayKey) ? 0 : -1;
-      while (true) {
-        const key = getOffsetDateKey(offset);
-        if (habit.completedDates.includes(key)) {
-          streak++;
-          offset--;
-        } else {
-          break;
-        }
-      }
-      return streak;
-    }
-
-    function addXP(amount) {
-      state.xp = Math.max(0, state.xp + amount);
-    }
-
-    // Audio Chime (No external files needed)
-    let audioCtx = null;
-    function unlockAudio() {
-      if (!audioCtx) {
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (Ctx) audioCtx = new Ctx();
-      }
-      if (audioCtx && audioCtx.state === "suspended") {
-        audioCtx.resume();
-      }
-    }
-
-    function playChime() {
-      try {
-        unlockAudio();
-        if (!audioCtx) return;
-        const notes = [523.25, 659.25, 783.99];
-        notes.forEach((freq, idx) => {
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = "sine";
-          osc.frequency.value = freq;
-          const start = audioCtx.currentTime + idx * 0.14;
-          gain.gain.setValueAtTime(0.001, start);
-          gain.gain.exponentialRampToValueAtTime(0.18, start + 0.03);
-          gain.gain.exponentialRampToValueAtTime(0.001, start + 0.55);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start(start);
-          osc.stop(start + 0.6);
-        });
-      } catch {}
-    }
-
-    function showToast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.classList.add("show");
-      clearTimeout(el._t);
-      el._t = setTimeout(() => el.classList.remove("show"), 2600);
-    }
-
-    // Pomodoro Engine (Timestamp-based for background accuracy)
-    let timer = {
-      mode: "focus",
-      running: false,
-      remainingMs: state.settings.focusMin * 60000,
-      totalMs: state.settings.focusMin * 60000,
-      endAt: null,
-      interval: null
-    };
-
-    function getModeMinutes(mode) {
-      if (mode === "short") return state.settings.shortMin;
-      if (mode === "long") return state.settings.longMin;
-      return state.settings.focusMin;
-    }
-
-    function setTimerMode(mode) {
-      stopTimerInterval();
-      timer.mode = mode;
-      timer.running = false;
-      timer.totalMs = getModeMinutes(mode) * 60000;
-      timer.remainingMs = timer.totalMs;
-      timer.endAt = null;
-      document.querySelectorAll(".tab-btn").forEach(b => {
-        b.classList.toggle("active", b.dataset.mode === mode);
-      });
-      renderTimer();
-    }
-
-    function stopTimerInterval() {
-      if (timer.interval) {
-        clearInterval(timer.interval);
-        timer.interval = null;
-      }
-    }
-
-    function toggleTimer() {
-      unlockAudio();
-      if (timer.running) {
-        timer.remainingMs = Math.max(0, timer.endAt - Date.now());
-        timer.running = false;
-        stopTimerInterval();
-      } else {
-        timer.endAt = Date.now() + timer.remainingMs;
-        timer.running = true;
-        timer.interval = setInterval(tickTimer, 250);
-      }
-      renderTimer();
-    }
-
-    function tickTimer() {
-      if (!timer.running) return;
-      const left = timer.endAt - Date.now();
-      if (left <= 0) {
-        timer.remainingMs = 0;
-        timer.running = false;
-        stopTimerInterval();
-        onTimerComplete();
-      } else {
-        timer.remainingMs = left;
-      }
-      renderTimer();
-    }
-
-    function onTimerComplete() {
-      playChime();
-      const t = I18N[state.lang];
-      if (timer.mode === "focus") {
-        state.today.focusSessions += 1;
-        state.today.focusMinutes += state.settings.focusMin;
-        addXP(25);
-        saveState();
-        showToast(t.pomoDoneMsg);
-        setTimerMode(state.today.focusSessions % 4 === 0 ? "long" : "short");
-      } else {
-        showToast(t.breakDoneMsg);
-        setTimerMode("focus");
-      }
-      renderAll();
-    }
-
-    function renderTimer() {
-      const sec = Math.ceil(timer.remainingMs / 1000);
-      const m = String(Math.floor(sec / 60)).padStart(2, "0");
-      const s = String(sec % 60).padStart(2, "0");
-      document.getElementById("timerDisplay").textContent = `${m}:${s}`;
-
-      const circ = 502.65;
-      const ratio = timer.totalMs > 0 ? timer.remainingMs / timer.totalMs : 0;
-      document.getElementById("timerRing").style.strokeDashoffset = circ * (1 - ratio);
-
-      const t = I18N[state.lang];
-      document.getElementById("startPauseBtn").textContent = timer.running ? t.pause : t.start;
-    }
-
-    // Water
-    function changeWater(delta) {
-      checkDayRollover();
-      const prev = state.today.waterMl;
-      state.today.waterMl = Math.max(0, state.today.waterMl + delta);
-      if (state.today.waterMl > prev) addXP(5);
-      saveState();
-      renderAll();
-    }
-
-    // Habits
-    function addHabit(name) {
-      const clean = name.trim();
-      if (!clean) return;
-      state.habits.push({
-        id: "h_" + Date.now(),
-        name: clean,
-        completedDates: []
-      });
-      saveState();
-      renderAll();
-    }
-
-    function toggleHabit(id) {
-      checkDayRollover();
-      const todayKey = getLocalDateKey();
-      const habit = state.habits.find(h => h.id === id);
-      if (!habit) return;
-      const idx = habit.completedDates.indexOf(todayKey);
-      if (idx === -1) {
-        habit.completedDates.push(todayKey);
-        addXP(15);
-      } else {
-        habit.completedDates.splice(idx, 1);
-        addXP(-15);
-      }
-      saveState();
-      renderAll();
-    }
-
-    function deleteHabit(id) {
-      state.habits = state.habits.filter(h => h.id !== id);
-      saveState();
-      renderAll();
-    }
-
-    // Tasks
-    function addTask(name) {
-      const clean = name.trim();
-      if (!clean) return;
-      state.tasks.unshift({
-        id: "t_" + Date.now(),
-        name: clean,
-        done: false
-      });
-      saveState();
-      renderAll();
-    }
-
-    function toggleTask(id) {
-      const task = state.tasks.find(t => t.id === id);
-      if (!task) return;
-      task.done = !task.done;
-      addXP(task.done ? 15 : -15);
-      saveState();
-      renderAll();
-    }
-
-    function deleteTask(id) {
-      state.tasks = state.tasks.filter(t => t.id !== id);
-      saveState();
-      renderAll();
-    }
-
-    function clearDoneTasks() {
-      state.tasks = state.tasks.filter(t => !t.done);
-      saveState();
-      renderAll();
-    }
-
-    // Rendering
-    function renderTexts() {
-      const t = I18N[state.lang];
-      document.documentElement.lang = state.lang;
-      document.getElementById("langBtn").textContent = state.lang === "tr" ? "TR ⇄ EN" : "EN ⇄ TR";
-
-      const dateOpts = { weekday: "short", day: "numeric", month: "short" };
-      document.getElementById("todayDateLabel").textContent =
-        new Date().toLocaleDateString(state.lang === "tr" ? "tr-TR" : "en-US", dateOpts);
-
-      document.getElementById("lblDailyTitle").textContent = t.dailyTitle;
-      document.getElementById("lblDailySub").textContent = t.dailySub;
-      document.getElementById("lblStatFocus").textContent = t.statFocus;
-      document.getElementById("lblStatWater").textContent = t.statWater;
-      document.getElementById("lblStatHabits").textContent = t.statHabits;
-      document.getElementById("lblStatTasks").textContent = t.statTasks;
-
-      document.getElementById("lblPomoTitle").textContent = t.pomoTitle;
-      document.getElementById("tabFocus").textContent = t.tabFocus;
-      document.getElementById("tabShort").textContent = t.tabShort;
-      document.getElementById("tabLong").textContent = t.tabLong;
-      document.getElementById("resetTimerBtn").textContent = t.reset;
-
-      document.getElementById("lblWaterTitle").textContent = t.waterTitle;
-      document.getElementById("waterGoalBadge").textContent = `${t.goalPrefix}: ${state.settings.waterGoal} ml`;
-
-      document.getElementById("lblHabitsTitle").textContent = t.habitsTitle;
-      document.getElementById("habitInput").placeholder = t.habitPlaceholder;
-
-      document.getElementById("lblTasksTitle").textContent = t.tasksTitle;
-      document.getElementById("taskInput").placeholder = t.taskPlaceholder;
-      document.getElementById("clearDoneBtn").textContent = t.clearDone;
-
-      document.getElementById("lblHeatTitle").textContent = t.heatTitle;
-      document.getElementById("lblHeatHint").textContent = t.heatHint;
-      document.getElementById("lblHeatLegend").textContent = t.heatLegend;
-
-      document.getElementById("lblSettingsTitle").textContent = t.settingsTitle;
-      document.getElementById("lblSetFocus").textContent = t.setFocus;
-      document.getElementById("lblSetShort").textContent = t.setShort;
-      document.getElementById("lblSetLong").textContent = t.setLong;
-      document.getElementById("lblSetPomoGoal").textContent = t.setPomoGoal;
-      document.getElementById("lblSetWaterGoal").textContent = t.setWaterGoal;
-      document.getElementById("saveSettingsBtn").textContent = t.save;
-      document.getElementById("exportBtn").textContent = t.export;
-      document.getElementById("importBtn").textContent = t.import;
-    }
-
-    function renderAll() {
-      checkDayRollover();
-      renderTexts();
-      renderTimer();
-
-      const t = I18N[state.lang];
-      const todayKey = getLocalDateKey();
-
-      // XP & Level (100 XP per level)
-      const level = Math.floor(state.xp / 100) + 1;
-      const xpInLevel = state.xp % 100;
-      document.getElementById("xpText").textContent = `Lv.${level} • ${state.xp} XP`;
-      document.getElementById("xpBar").style.width = `${xpInLevel}%`;
-      document.getElementById("globalStreak").textContent = getGlobalStreak();
-
-      // Summary Ring
-      const score = calcDailyScore();
-      const ringCirc = 207.35;
-      document.getElementById("dailyRing").style.strokeDashoffset = ringCirc * (1 - score / 100);
-      document.getElementById("dailyPercent").textContent = `${score}%`;
-
-      // Stats
-      const waterPct = Math.min(100, Math.round((state.today.waterMl / Math.max(1, state.settings.waterGoal)) * 100));
-      const habitsDone = state.habits.filter(h => h.completedDates.includes(todayKey)).length;
-      const tasksDone = state.tasks.filter(x => x.done).length;
-
-      document.getElementById("statFocus").textContent = `${state.today.focusMinutes} ${t.minUnit}`;
-      document.getElementById("statWater").textContent = `${waterPct}%`;
-      document.getElementById("statHabits").textContent = `${habitsDone}/${state.habits.length}`;
-      document.getElementById("statTasks").textContent = `${tasksDone}/${state.tasks.length}`;
-
-      // Pomo dots
-      document.getElementById("pomoSessionBadge").textContent = `${state.today.focusSessions} / ${state.settings.pomoGoal}`;
-      const dotsWrap = document.getElementById("pomoDots");
-      dotsWrap.innerHTML = "";
-      for (let i = 0; i < state.settings.pomoGoal; i++) {
-        const d = document.createElement("span");
-        d.className = "dot" + (i < state.today.focusSessions ? " filled" : "");
-        dotsWrap.appendChild(d);
-      }
-
-      // Water
-      document.getElementById("waterFill").style.height = `${waterPct}%`;
-      document.getElementById("waterCurrent").textContent = `${state.today.waterMl} ml`;
-      document.getElementById("waterPercentText").textContent = `${waterPct}%`;
-
-      // Habits list
-      document.getElementById("habitsBadge").textContent = `${habitsDone}/${state.habits.length}`;
-      const hList = document.getElementById("habitsList");
-      hList.innerHTML = "";
-      if (state.habits.length === 0) {
-        hList.innerHTML = `<div class="empty-msg">${t.emptyHabits}</div>`;
-      } else {
-        state.habits.forEach(h => {
-          const done = h.completedDates.includes(todayKey);
-          const streak = getHabitStreak(h);
-          const row = document.createElement("div");
-          row.className = "item" + (done ? " done" : "");
-
-          const left = document.createElement("div");
-          left.className = "item-left";
-          left.onclick = () => toggleHabit(h.id);
-
-          const chk = document.createElement("div");
-          chk.className = "check";
-          chk.textContent = done ? "✓" : "";
-
-          const txt = document.createElement("span");
-          txt.className = "item-text";
-          txt.textContent = h.name;
-
-          left.append(chk, txt);
-
-          const right = document.createElement("div");
-          right.className = "item-right";
-
-          const st = document.createElement("span");
-          st.className = "streak-tag";
-          st.textContent = `🔥 ${streak}`;
-
-          const del = document.createElement("button");
-          del.className = "del-btn";
-          del.textContent = "×";
-          del.onclick = () => deleteHabit(h.id);
-
-          right.append(st, del);
-          row.append(left, right);
-          hList.appendChild(row);
-        });
-      }
-
-      // Tasks list
-      const tList = document.getElementById("tasksList");
-      tList.innerHTML = "";
-      if (state.tasks.length === 0) {
-        tList.innerHTML = `<div class="empty-msg">${t.emptyTasks}</div>`;
-      } else {
-        state.tasks.forEach(task => {
-          const row = document.createElement("div");
-          row.className = "item" + (task.done ? " done" : "");
-
-          const left = document.createElement("div");
-          left.className = "item-left";
-          left.onclick = () => toggleTask(task.id);
-
-          const chk = document.createElement("div");
-          chk.className = "check";
-          chk.textContent = task.done ? "✓" : "";
-
-          const txt = document.createElement("span");
-          txt.className = "item-text";
-          txt.textContent = task.name;
-
-          left.append(chk, txt);
-
-          const del = document.createElement("button");
-          del.className = "del-btn";
-          del.textContent = "×";
-          del.onclick = () => deleteTask(task.id);
-
-          row.append(left, del);
-          tList.appendChild(row);
-        });
-      }
-
-      // Heatmap (Last 30 days)
-      const heatGrid = document.getElementById("heatmapGrid");
-      heatGrid.innerHTML = "";
-      for (let i = -29; i <= 0; i++) {
-        const key = getOffsetDateKey(i);
-        const rec = state.history[key] || { score: 0, waterMl: 0, focusMinutes: 0 };
-        const cell = document.createElement("div");
-        let lvl = "";
-        if (rec.score >= 80) lvl = " heat-4";
-        else if (rec.score >= 55) lvl = " heat-3";
-        else if (rec.score >= 30) lvl = " heat-2";
-        else if (rec.score > 0) lvl = " heat-1";
-        cell.className = "heat-cell" + lvl;
-        const label = `${key} • ${t.scoreLabel}: ${rec.score}%`;
-        cell.title = label;
-        cell.onclick = () => {
-          document.getElementById("heatSelected").textContent =
-            `${key} • ${rec.score}% • ${rec.focusMinutes}${t.minUnit} • ${rec.waterMl}ml`;
-        };
-        heatGrid.appendChild(cell);
-      }
-    }
-
-    // Event Listeners
-    document.getElementById("langBtn").onclick = () => {
-      state.lang = state.lang === "tr" ? "en" : "tr";
-      saveState();
-      renderAll();
-    };
-
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.onclick = () => setTimerMode(btn.dataset.mode);
-    });
-
-    document.getElementById("startPauseBtn").onclick = toggleTimer;
-    document.getElementById("resetTimerBtn").onclick = () => setTimerMode(timer.mode);
-
-    document.querySelectorAll(".water-btn").forEach(btn => {
-      btn.onclick = () => changeWater(Number(btn.dataset.water));
-    });
-
-    document.getElementById("habitForm").onsubmit = (e) => {
-      e.preventDefault();
-      const inp = document.getElementById("habitInput");
-      addHabit(inp.value);
-      inp.value = "";
-    };
-
-    document.getElementById("taskForm").onsubmit = (e) => {
-      e.preventDefault();
-      const inp = document.getElementById("taskInput");
-      addTask(inp.value);
-      inp.value = "";
-    };
-
-    document.getElementById("clearDoneBtn").onclick = clearDoneTasks;
-
-    // Settings Modal
-    const modal = document.getElementById("settingsModal");
-    document.getElementById("settingsBtn").onclick = () => {
-      document.getElementById("setFocus").value = state.settings.focusMin;
-      document.getElementById("setShort").value = state.settings.shortMin;
-      document.getElementById("setLong").value = state.settings.longMin;
-      document.getElementById("setPomoGoal").value = state.settings.pomoGoal;
-      document.getElementById("setWaterGoal").value = state.settings.waterGoal;
-      modal.classList.add("open");
-    };
-    document.getElementById("closeSettingsBtn").onclick = () => modal.classList.remove("open");
-    modal.onclick = (e) => { if (e.target === modal) modal.classList.remove("open"); };
-
-    document.getElementById("saveSettingsBtn").onclick = () => {
-      state.settings.focusMin = Math.max(5, Math.min(120, Number(document.getElementById("setFocus").value) || 25));
-      state.settings.shortMin = Math.max(1, Math.min(30, Number(document.getElementById("setShort").value) || 5));
-      state.settings.longMin = Math.max(5, Math.min(60, Number(document.getElementById("setLong").value) || 15));
-      state.settings.pomoGoal = Math.max(1, Math.min(16, Number(document.getElementById("setPomoGoal").value) || 4));
-      state.settings.waterGoal = Math.max(500, Math.min(6000, Number(document.getElementById("setWaterGoal").value) || 2500));
-      saveState();
-      if (!timer.running) setTimerMode(timer.mode);
-      modal.classList.remove("open");
-      renderAll();
-      showToast(I18N[state.lang].savedMsg);
-    };
-
-    // Export / Import
-    document.getElementById("exportBtn").onclick = () => {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `pulseflow-backup-${getLocalDateKey()}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-    };
-
-    document.getElementById("importBtn").onclick = () => document.getElementById("importFile").click();
-    document.getElementById("importFile").onchange = (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const data = JSON.parse(reader.result);
-          if (!data || !data.settings || !data.today) throw new Error();
-          state = { ...defaultState(), ...data };
-          saveState();
-          renderAll();
-          modal.classList.remove("open");
-          showToast(I18N[state.lang].importedMsg);
-        } catch {
-          showToast(I18N[state.lang].importErrMsg);
-        }
-      };
-      reader.readAsText(file);
-    };
-
-    document.addEventListener("visibilitychange", () => {
-      if (!document.hidden && timer.running) tickTimer();
-    });
-
-    // Init
-    saveState();
-    renderAll();
-  </script>
+  <script src="./app.js"></script>
 </body>
 </html>
